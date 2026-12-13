@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Різноманіття конструкцій органайзерів</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: radial-gradient(circle at center, #1a1525 0%, #000000 100%); color: white; }
+        #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+        
+        .slide-container { 
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
+            z-index: 2; display: flex; justify-content: flex-start; align-items: center; 
+            padding-left: 8%; pointer-events: none; perspective: 1000px; overflow: hidden;
+        }
+        
+        .slide { 
+            background: rgba(20, 15, 30, 0.85); backdrop-filter: blur(15px); 
+            border: 1px solid rgba(138, 43, 226, 0.4); border-radius: 20px; 
+            padding: 25px 30px; width: 85%; max-width: 550px; 
+            opacity: 0; pointer-events: none; position: absolute; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9); max-height: 75vh; 
+            overflow-y: auto; overflow-x: hidden; 
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.7s ease;
+        }
+
+        .slide::-webkit-scrollbar { width: 0px; }
+        .slide.active { opacity: 1; transform: translateX(0) translateY(0) scale(1) !important; pointer-events: auto; z-index: 10; }
+        .fly-left { opacity: 0; transform: translateX(-150%) scale(0.8); }
+        .fly-right { opacity: 0; transform: translateX(150%) scale(0.8); }
+        .fly-up { opacity: 0; transform: translateY(-150%) scale(0.8); }
+        .fly-down { opacity: 0; transform: translateY(150%) scale(0.8); }
+        
+        h1 { color: #b388ff; margin-top: 0; font-size: 1.7em; text-shadow: 0 0 10px rgba(179,136,255,0.5); text-align: center; }
+        h2 { color: #8c9eff; font-size: 1.4em; margin-top: 0; margin-bottom: 15px; text-align: center;}
+        p { font-size: 1em; line-height: 1.5; color: #e0e0e0; margin-bottom: 10px; text-align: left;}
+        ul { font-size: 1em; line-height: 1.6; padding-left: 20px; color: #e0e0e0; margin-bottom: 15px; text-align: left;}
+        li { margin-bottom: 8px; }
+        li::marker { color: #b388ff; }
+
+        .nav-buttons { position: fixed; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 9999; }
+        button { background: rgba(179, 136, 255, 0.8); border: 2px solid #b388ff; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(179,136,255,0.5); transition: 0.3s; }
+        button:hover { background: #b388ff; box-shadow: 0 0 25px rgba(179,136,255,0.9); }
+
+        @media (max-width: 768px) {
+            .slide-container { justify-content: center; align-items: flex-start; padding-left: 0; padding-top: 20px; }
+            .slide { max-width: 90%; padding: 15px 20px; max-height: 70vh; }
+            h1 { font-size: 1.4em; } h2 { font-size: 1.2em; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Загрузчик моделей -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div class="slide-container">
+        <div class="slide active">
+            <h1>Різноманіття конструкцій органайзерів</h1>
+            <h2>Дослідницька робота з технологій</h2>
+            <p><b>Виконав:</b> учень 7-В класу<br><b>Маслов Максим</b></p>
+        </div>
+        <div class="slide">
+            <h2>Настільний органайзер</h2>
+            <ul>
+                <li><b>Тип:</b> Настільний.</li>
+                <li><b>Матеріали:</b> Дерево, пластик або метал.</li>
+                <li><b>Функціональні елементи:</b> Відділення для ручок, скріпок.</li>
+            </ul>
+        </div>
+        <div class="slide">
+            <h2>Складаний органайзер</h2>
+            <ul>
+                <li><b>Тип:</b> Складаний.</li>
+                <li><b>Матеріали:</b> Картон, тканина.</li>
+                <li><b>Функціональні елементи:</b> Секції, що складаються.</li>
+            </ul>
+        </div>
+        <div class="slide">
+            <h2>Органайзер-папка</h2>
+            <ul>
+                <li><b>Тип:</b> Органайзер-папка.</li>
+                <li><b>Матеріали:</b> Шкірзамінник.</li>
+                <li><b>Функціональні елементи:</b> Відділення для документів.</li>
+            </ul>
+        </div>
+        <div class="slide">
+            <h2>Органайзер-рулон</h2>
+            <ul>
+                <li><b>Тип:</b> Органайзер-рулон.</li>
+                <li><b>Матеріали:</b> Тканина.</li>
+                <li><b>Функціональні елементи:</b> Кишеньки для інструментів.</li>
+            </ul>
+        </div>
+        <div class="slide">
+            <h2>Мій вибір</h2>
+            <p>Найкраще відповідає потребам <b>органайзер-папка</b> завдяки мобільності.</p>
+            <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #b388ff;"><b>Дякую за увагу!</b></p>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button onclick="changeSlide(-1)">← Назад</button>
+        <button onclick="changeSlide(1)">Вперед →</button>
+    </div>
+
+    <script>
+        // --- 3D СЦЕНА ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Освещение
+        scene.add(new THREE.AmbientLight(0xffffff, 1.0)); 
+        const sunLight = new THREE.DirectionalLight(0xffffff, 2);
+        sunLight.position.set(10, 20, 10);
+        sunLight.castShadow = true;
+        scene.add(sunLight);
+        
+        const rimLight = new THREE.PointLight(0xb388ff, 2, 30);
+        rimLight.position.set(0, -5, 0);
+        scene.add(rimLight);
+
+        // Частицы на фоне
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 40; 
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({ size: 0.1, color: 0xb388ff, transparent: true, opacity: 0.6 });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // --- ЗАГРУЗКА ТВОИХ МОДЕЛЕЙ ---
+        const loader = new THREE.GLTFLoader();
+        const modelsGroup = new THREE.Group();
+        scene.add(modelsGroup);
+
+        // Модель 1 (настольный)
+        loader.load('model1.glb', function (gltf) {
+            const model = gltf.scene;
+            model.scale.set(2, 2, 2); // Если модель маленькая - увеличь (например 5,5,5)
+            model.position.set(-6, -1, -5);
+            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
+            modelsGroup.add(model);
+        }, undefined, (err) => console.log("Модель 1 не загружена (нет файла?)"));
+
+        // Модель 2 (папка)
+        loader.load('model2.glb', function (gltf) {
+            const model = gltf.scene;
+            model.scale.set(2, 2, 2);
+            model.position.set(5, -1, -7);
+            model.rotation.y = -0.5;
+            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
+            modelsGroup.add(model);
+        }, undefined, (err) => console.log("Модель 2 не загружена (нет файла?)"));
+
+        // Модель 3 (рулон)
+        loader.load('model3.glb', function (gltf) {
+            const model = gltf.scene;
+            model.scale.set(2, 2, 2);
+            model.position.set(-2, -1, -10);
+            model.rotation.y = 0.8;
+            model.traverse((child) => { if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; } });
+            modelsGroup.add(model);
+        }, undefined, (err) => console.log("Модель 3 не загружена (нет файла?)"));
+
+        camera.position.z = 15;
+        camera.position.y = 5;
+
+        // --- АНИМАЦИЯ ---
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            modelsGroup.rotation.y += 0.002; // Вращаем группу моделей
+            particlesMesh.rotation.y += 0.001;
+
+            if (window.innerWidth > 768) {
+                camera.position.x = Math.sin(Date.now() * 0.0003) * 2; 
+            } else {
+                camera.position.x = Math.sin(Date.now() * 0.0003) * 1; 
+            }
+            camera.lookAt(0, 0, 0);
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- ЛОГИКА ПЕРЕЛИСТЫВАНИЯ ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function changeSlide(direction) {
+            const oldSlide = slides[currentSlide];
+            let exitClass = currentSlide % 2 === 0 ? (direction > 0 ? 'fly-left' : 'fly-right') : (direction > 0 ? 'fly-down' : 'fly-up');
+            oldSlide.classList.remove('active');
+            oldSlide.classList.add(exitClass);
+            setTimeout(() => oldSlide.classList.remove(exitClass), 700);
+
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            
+            const newSlide = slides[currentSlide];
+            let enterClass = currentSlide % 2 === 0 ? (direction > 0 ? 'fly-right' : 'fly-left') : (direction > 0 ? 'fly-up' : 'fly-down');
+            newSlide.classList.add(enterClass);
+            
+            setTimeout(() => {
+                newSlide.classList.remove(enterClass);
+                newSlide.classList.add('active'); 
+            }, 50);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
